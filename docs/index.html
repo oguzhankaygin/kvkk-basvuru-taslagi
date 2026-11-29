@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11463d">
+  <meta name="description" content="KVKK kapsamındaki haklarınız için tarayıcınızda dilekçe taslağı hazırlayın.">
+  <title>KVKK Başvuru Taslağı</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./ikon-192.png">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#wizard">Başvuru adımlarına geç</a>
+  <header class="hero">
+    <div class="wrap">
+      <h1>KVKK başvuru taslağı</h1>
+      <p>Bir uygulamanın verilerinizi nasıl kullandığını öğrenmek, düzeltme ya da silme istemek için dilekçenizi hazırlayın.</p>
+      <p><strong>Bu araç hukuki danışmanlık değildir.</strong> Bir dilekçe taslağı hazırlar. Başvuruyu siz iletirsiniz.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Aracı kullanmak için JavaScript’i etkinleştirin.</noscript>
+    <div class="layout">
+      <section class="card" aria-labelledby="wizard">
+        <div class="section-head">
+          <h2 id="wizard" tabindex="-1">Başvuru adımları</h2>
+          <button type="button" id="example" class="secondary">Örnek doldur</button>
+        </div>
+        <nav aria-label="Başvuru adımları" id="steps">
+          <button type="button">Veri sorumlusu</button>
+          <button type="button">Talepler</button>
+          <button type="button">Hesap</button>
+          <button type="button">Kimlik</button>
+          <button type="button">Gönderim</button>
+        </nav>
+        <form id="form" autocomplete="off" novalidate>
+          <fieldset>
+            <legend tabindex="-1">1. Veri sorumlusu</legend>
+            <p>İletişim veya KEP adresi şirketin aydınlatma metninde ya da <a href="https://verbis.kvkk.gov.tr">VERBİS sicilinde</a> bulunabilir.</p>
+            <label>Şirket veya kurum unvanı <input name="title" maxlength="240"></label>
+            <label>Başvuru adresi <textarea name="controllerAddress" rows="2"></textarea></label>
+            <div class="columns">
+              <label>KEP adresi (varsa) <input name="kep" type="email"></label>
+              <label>E-posta (varsa) <input name="controllerEmail" type="email"></label>
+            </div>
+          </fieldset>
+          <fieldset hidden>
+            <legend tabindex="-1">2. Talepler</legend>
+            <p>KVKK m.11 kapsamında kullanmak istediğiniz hakları seçin.</p>
+            <div id="rights"></div>
+            <label id="reason-label" hidden>İşleme şartlarının neden ortadan kalktığını açıklayın
+              <textarea name="reason" rows="3"></textarea>
+            </label>
+            <div id="added"></div>
+          </fieldset>
+          <fieldset hidden>
+            <legend tabindex="-1">3. Hesap veya ilişki bilgisi</legend>
+            <p>Bu alanlar isteğe bağlıdır. Veri sorumlusunun hesabınızı bulmasına yardımcı olabilir.</p>
+            <div class="columns">
+              <label>Kullanıcı adı <input name="username"></label>
+              <label>Kayıtlı e-posta <input name="accountEmail" type="email"></label>
+              <label>Üyelik tarihi <input name="membership" type="date"></label>
+              <label>Müşteri no <input name="customer"></label>
+            </div>
+          </fieldset>
+          <fieldset hidden>
+            <legend tabindex="-1">4. Kimlik ve iletişim</legend>
+            <label>Ad soyad <input name="fullName"></label>
+            <label class="check"><input name="foreign" type="checkbox"> Yabancı uyrukluyum</label>
+            <div id="tc-group">
+              <label>T.C. kimlik no <input name="tc" inputmode="numeric" aria-describedby="tc-status"></label>
+              <p id="tc-status" role="status"></p>
+            </div>
+            <div id="foreign-group" class="columns" hidden>
+              <label>Uyruk <input name="nationality"></label>
+              <label>Pasaport no veya varsa kimlik no <input name="passport"></label>
+            </div>
+            <label>Tebligat adresi (yerleşim yeri veya iş yeri) <textarea name="address" rows="2"></textarea></label>
+            <div class="columns">
+              <label>Bildirime esas e-posta (varsa) <input name="email" type="email"></label>
+              <label>Telefon (varsa) <input name="phone" type="tel"></label>
+              <label>Faks (varsa) <input name="fax" type="tel"></label>
+            </div>
+          </fieldset>
+          <fieldset hidden>
+            <legend tabindex="-1">5. Gönderim</legend>
+            <label>Başvuru yöntemi <select name="method" aria-describedby="method-note"></select></label>
+            <p id="method-note"></p>
+            <label>Cevabı almak istediğiniz kanal
+              <select name="reply"><option value="postal">Tebligat adresi</option><option value="electronic">Bildirime esas e-posta</option></select>
+            </label>
+            <label>Dilekçe tarihi <input name="date" type="date"></label>
+            <label>Ekler (varsa) <textarea name="attachments" rows="2"></textarea></label>
+          </fieldset>
+          <div class="actions">
+            <button type="button" id="previous" class="secondary" hidden>Geri</button>
+            <button type="button" id="next">Devam et</button>
+          </div>
+        </form>
+        <details class="privacy">
+          <summary>Gizlilik ve tarayıcıda kaydetme</summary>
+          <p>Veriler bu araçta tarayıcınızda işlenir. Varsayılan olarak form bilgileri kaydedilmez. Onay verirseniz yalnızca veri sorumlusunun unvanı ve talep seçimleri bu tarayıcıya kaydedilir. T.C. kimlik no, adres ve diğer alanlar kaydedilmez.</p>
+          <label class="check"><input id="remember" type="checkbox"> Unvanı ve talep seçimlerimi kaydet</label>
+          <button type="button" id="clear" class="secondary">Verilerimi sil</button>
+        </details>
+      </section>
+      <section class="card preview" aria-labelledby="draft-heading">
+        <h2 id="draft-heading" tabindex="-1">Dilekçe taslağı</h2>
+        <p id="draft-hint">Göndermeden önce köşeli parantezli alanları tamamlayın ve gerekli belgeleri ekleyin.</p>
+        <pre id="draft" tabindex="0" aria-label="Dilekçe metni"></pre>
+        <div class="actions">
+          <button type="button" id="copy">Metni kopyala</button>
+          <button type="button" id="download" class="secondary">.txt indir</button>
+          <button type="button" id="print" class="secondary">Yazdır</button>
+          <button type="button" id="copy-subject" class="secondary">E-posta / KEP konusunu kopyala</button>
+        </div>
+        <label id="copy-fallback" hidden>Kopyalanacak metin <textarea id="manual-copy" rows="4" readonly></textarea></label>
+      </section>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <div class="layout tools">
+      <section class="card" aria-labelledby="notice-heading">
+        <h2 id="notice-heading">Aydınlatma metnini incele</h2>
+        <p>Şirketin yayımladığı metni yapıştırın. Çevrimdışı inceleme, iletişim bilgisi adaylarını ve veri kullanımından söz eden cümleleri işaretler.</p>
+        <label>Aydınlatma metni veya gizlilik politikası <textarea id="notice" rows="6" maxlength="100000"></textarea></label>
+        <div class="actions">
+          <button type="button" id="inspect">Çevrimdışı incele</button>
+          <button type="button" id="prepare" class="secondary">Claude istemini hazırla</button>
+        </div>
+        <div id="findings"></div>
+        <section id="prompt-panel" hidden>
+          <p>Claude’a yalnızca yayımlanmış metni gönderin. Kopyalamadan önce istemi gözden geçirin ve metne karışmış kişisel bilgileri yukarıdaki aydınlatma metni alanından çıkarın. Claude’da kendi hesabınızla istemi yapıştırabilirsiniz.</p>
+          <label>Claude’a yapıştırılacak istem <textarea id="prompt" rows="7" readonly></textarea></label>
+          <button type="button" id="open-claude">Claude’da aç</button>
+          <p id="claude-status" role="status"></p>
+        </section>
+        <details id="claude-import">
+          <summary>Claude’un yanıtını yapıştır</summary>
+          <label>Claude yanıtı <textarea id="claude-response" rows="5" maxlength="100000"></textarea></label>
+          <button type="button" id="read-claude">Yanıtı incele</button>
+          <p id="response-status" role="status"></p>
+          <div id="claude-results"></div>
+        </details>
+      </section>
+      <div class="stack">
+        <section class="card" aria-labelledby="track-heading">
+          <h2 id="track-heading">Başvuruyu takip et</h2>
+          <label>Başvuru tarihi <input id="applied" type="date" max="9999-10-31"></label>
+          <label>Cevabı öğrendiğiniz tarih (varsa) <input id="received" type="date" max="9999-12-31"></label>
+          <p id="deadlines" role="status"></p>
+          <button type="button" id="calendar" disabled>Takvime indir (.ics)</button>
+          <p>Kurula şikâyet, başvuru reddedildiğinde, cevap yetersiz bulunduğunda veya süresinde cevap verilmediğinde gündeme gelir.</p>
+        </section>
+        <section class="card" aria-labelledby="law-heading">
+          <h2 id="law-heading">Süreler, ücretler ve kaynaklar</h2>
+          <p>Veri sorumlusu başvuruyu en kısa sürede ve en geç 30 günde sonuçlandırır. Başvuruyu kabul eder veya gerekçesiyle reddeder, cevabı yazılı veya elektronik olarak bildirir.</p>
+          <p>Başvuru ücretsiz sonuçlandırılır. İşlem ayrıca maliyet gerektirirse Kurulun tarifesindeki ücret alınabilir. Yazılı cevabın ilk 10 sayfası ücretsizdir. Sonraki her sayfa için 1 TL alınabilir. CD veya flash bellek gibi bir ortam kullanılırsa ücret ortamın maliyetini geçemez.</p>
+          <p>Kurula şikâyet süresi cevabı öğrendiğiniz tarihten itibaren 30 gün ve her hâlde başvuru tarihinden itibaren 60 gündür.</p>
+          <ul>
+            <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&amp;MevzuatTur=1&amp;MevzuatTertip=5">6698 sayılı KVKK, m.7, 11, 13 ve 14</a></li>
+            <li><a href="https://www.resmigazete.gov.tr/eskiler/2018/03/20180310-6.htm">Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ, m.5 ve 7</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p>Sayfa bir kez açıldıktan sonra çevrimdışı da çalışır.</p>
+    <a href="https://oguzhankaygin.github.io/ogrenci-proje-baslangic/#araclar">Diğer ücretsiz öğrenci araçları</a>
+  </footer>
+</body>
+</html>

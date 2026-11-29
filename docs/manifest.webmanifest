@@ -1,0 +1,16 @@
+{
+  "name": "KVKK Başvuru Taslağı Hazırlayıcı",
+  "short_name": "KVKK Taslak",
+  "description": "KVKK kapsamındaki haklarınız için tarayıcınızda dilekçe taslağı hazırlayın.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3f0",
+  "theme_color": "#11463d",
+  "icons": [
+    { "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
