@@ -16,7 +16,8 @@ export function makePrompt(notice, data) {
   }
   cleaned = cleaned
     .replace(/[\p{L}\d._%+-]+@[\p{L}\d.-]+\.[\p{L}]{2,}/gu, '[e-posta gizlendi]')
-    .replace(/(?<!\d)\d{11}(?!\d)/g, '[numara gizlendi]')
+    // T.C. kimlik no boşluk, nokta veya tireyle bölünmüş yazılmış olabilir.
+    .replace(/(?<!\d)(?:\d[ .-]?){10}\d(?!\d)/g, '[numara gizlendi]')
     .replace(/(?:\+90[ .-]*)?(?:\(?0?\d{3}\)?[ .-]*)\d{3}[ .-]*\d{2}[ .-]*\d{2}(?!\d)/g, '[telefon gizlendi]');
   const input = JSON.stringify({
     aydinlatma_metni: cleaned,
@@ -30,25 +31,27 @@ Yalnızca şu şemada JSON döndür:
 }
 
 function* objects(source) {
-  // Her dengeli nesne adayını al. Dizgiler içindeki parantezler veri olarak kalır.
-  let start = -1;
-  let depth = 0;
-  let quoted = false;
-  let escaped = false;
-  for (let index = 0; index < source.length; index++) {
-    const char = source[index];
-    if (!depth) {
-      if (char === '{') {
-        start = index;
-        depth = 1;
+  // Her "{" konumundan dengeli bir nesne adayı dene. Çevre metindeki eşlenmemiş bir parantez
+  // sonraki geçerli JSON'u yutmasın. Dizgiler içindeki parantezler veri olarak kalır.
+  let starts = 0;
+  for (let start = source.indexOf('{'); start >= 0 && starts < 200; start = source.indexOf('{', start + 1)) {
+    starts++;
+    let depth = 0;
+    let quoted = false;
+    let escaped = false;
+    for (let index = start; index < source.length; index++) {
+      const char = source[index];
+      if (quoted) {
+        if (escaped) escaped = false;
+        else if (char === '\\') escaped = true;
+        else if (char === '"') quoted = false;
+      } else if (char === '"') quoted = true;
+      else if (char === '{') depth++;
+      else if (char === '}' && --depth === 0) {
+        yield source.slice(start, index + 1);
+        break;
       }
-    } else if (quoted) {
-      if (escaped) escaped = false;
-      else if (char === '\\') escaped = true;
-      else if (char === '"') quoted = false;
-    } else if (char === '"') quoted = true;
-    else if (char === '{') depth++;
-    else if (char === '}' && --depth === 0) yield source.slice(start, index + 1);
+    }
   }
 }
 

@@ -55,3 +55,17 @@ test('yanıt şeması, alan sınırları ve 100.000 karakter sınırı', () => {
     assert.throws(() => readClaude(raw, ''), /JSON şeması/);
   }
 });
+
+test('eşlenmemiş açılış parantezi sonraki JSON yanıtını gizlemez', () => {
+  const notice = 'Hizmet sağlayıcılarına yurt dışına veri aktarımı yapılabilir.';
+  const answer = JSON.stringify({ ozet: 'Özet', bulgular: [{ konu: 'aktarim', alinti: notice, aciklama: 'Aktarım' }], ek_sorular: [] });
+  assert.equal(readClaude(`Not: {TC alanı boş. ${answer}`, notice).findings.length, 1);
+});
+
+test('ayırıcılı T.C. kimlik numarası istemde gizlenir', () => {
+  for (const yazim of ['123 456 789 01', '123.456.789.01', '1234-5678-901']) {
+    const prompt = makePrompt(`Başvuran ${yazim} numaralı kişi.`, { rights: ['a'] });
+    assert.ok(!prompt.includes(yazim), yazim);
+    assert.match(prompt, /\[numara gizlendi\]/);
+  }
+});
