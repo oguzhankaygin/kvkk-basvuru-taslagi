@@ -1,5 +1,5 @@
 const prefix = 'kvkk-basvuru-taslagi-';
-const cacheName = `${prefix}v1`;
+const cacheName = `${prefix}v2`;
 const required = [
   './', './index.html', './style.css', './app.js', './sw.js',
   './lib/petition.js', './lib/calendar.js', './lib/notice.js', './lib/claude.js',

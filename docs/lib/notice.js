@@ -12,19 +12,28 @@ export const topics = {
   title: 'Veri sorumlusu unvanı', controllerAddress: 'Adres', kep: 'KEP', controllerEmail: 'E-posta',
 };
 
+// Şirketlerin yanı sıra öğrencilerin en sık başvurduğu kamu kurumları ve vakıf üniversiteleri.
+const titleEnd = [
+  'a\\.\\s*ş\\.', 'aş', 'anonim şirketi', 'ltd\\.?\\s*şti\\.?', 'limited şirketi',
+  'üniversitesi(?:\\s+(?:rektörlüğü|mütevelli heyeti))?', 'rektörlüğü', 'müdürlüğü', 'başkanlığı', 'bakanlığı',
+  'belediyesi', 'vakfı', 'derneği', 'kurumu(?:\\s+(?:başkanlığı|genel müdürlüğü))?',
+].join('|');
+
 export function inspectNotice(source) {
   const findings = [];
   // Alan adları ve unvan kısaltmaları gibi noktalı dizileri birlikte tut.
-  const sentences = source.match(/[^\n.!?]+(?:(?:\.(?!\s|$)|(?<=\b(?:A\.Ş|Ltd|Şti|Mah|Cad|Sk|No))\.)[^\n.!?]*)*[.!?]?/gu) ?? [];
+  const sentences = source.match(/[^\n.!?]+(?:(?:\.(?!\s|$)|(?<=\b(?:A\.Ş|Ltd|Şti|Tic|San|Mah|Cad|Sk|Sok|Bul|No))\.)[^\n.!?]*)*[.!?]?/gu) ?? [];
   const add = (topic, quote, value = '') => findings.push({ topic, quote, value });
   for (const raw of sentences) {
     const quote = raw.trim();
     if (!quote) continue;
     const lower = quote.normalize('NFC').toLocaleLowerCase('tr');
-    const title = /veri sorumlusu(?:nun)?(?:\s+(?:olarak|unvan[ıi]))?\s*[:–-]?\s*([\p{L}\d][\p{L}\d &.'’()-]{1,150}?\s(?:a\.\s*ş\.|aş\b|anonim şirketi\b|ltd\.?\s*şti\.?|limited şirketi\b))/u.exec(lower);
+    const title = new RegExp(`veri sorumlusu(?:nun)?(?:\\s+(?:olarak|unvan[ıi]|sıfatıyla))?\\s*[:–-]?\\s*([\\p{L}\\d][\\p{L}\\d &.'’()-]{1,150}?\\s(?:${titleEnd}))(?![\\p{L}\\d])`, 'u').exec(lower);
     if (title) {
       const start = title.index + title[0].lastIndexOf(title[1]);
-      add('title', quote, quote.normalize('NFC').slice(start, start + title[1].length));
+      const value = quote.normalize('NFC').slice(start, start + title[1].length);
+      // Küçük harfle başlayan yakalama bir unvan değil, cümlenin devamıdır.
+      if (/^[\p{Lu}\d]/u.test(value)) add('title', quote, value);
     }
     const address = /(?:^|\s)(?:(?:tebligat|iletişim|posta|başvuru)\s+)?adres(?:i|imiz)?\s*:\s*(.+)/u.exec(lower);
     if (address && /\b(?:mahallesi|mahalle|sokak|caddesi|cadde|bulvarı|no\s*:|mah\.|sk\.)/u.test(address[1])) {

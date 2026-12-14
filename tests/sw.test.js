@@ -47,10 +47,10 @@ test('servis çalışanı eksik PNG ile kurulur ve GET için ağdan önbelleğe 
     },
     caches: {
       open: async name => {
-        assert.equal(name, 'kvkk-basvuru-taslagi-v1');
+        assert.equal(name, 'kvkk-basvuru-taslagi-v2');
         return cache;
       },
-      keys: async () => ['kvkk-basvuru-taslagi-v1', 'kvkk-basvuru-taslagi-v0', 'other-v1'],
+      keys: async () => ['kvkk-basvuru-taslagi-v2', 'kvkk-basvuru-taslagi-v1', 'other-v1'],
       delete: async name => calls.push(['delete', name]),
     },
     URL, Response,
@@ -77,7 +77,7 @@ test('servis çalışanı eksik PNG ile kurulur ve GET için ağdan önbelleğe 
   assert.equal(dispatch('fetch', new Request(url, { method: 'POST' })), undefined);
   assert.equal(dispatch('fetch', new Request('https://other.example/')), undefined);
   assert.deepEqual(calls.slice(1), [
-    ['installed'], ['delete', 'kvkk-basvuru-taslagi-v0'], ['claimed'],
+    ['installed'], ['delete', 'kvkk-basvuru-taslagi-v1'], ['claimed'],
     ['put', get.url, 200], ['match', get.url, true],
   ]);
 });
