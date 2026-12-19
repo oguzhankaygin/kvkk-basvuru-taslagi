@@ -1,8 +1,8 @@
 const prefix = 'kvkk-basvuru-taslagi-';
-const cacheName = `${prefix}v2`;
+const cacheName = `${prefix}v3`;
 const required = [
   './', './index.html', './style.css', './app.js', './sw.js',
-  './lib/petition.js', './lib/calendar.js', './lib/notice.js', './lib/claude.js',
+  './lib/petition.js', './lib/calendar.js', './lib/notice.js', './lib/claude.js', './lib/notice-file.js',
   './manifest.webmanifest', './ikon.svg',
 ];
 // PNG dosyaları yayıma hazırlanırken eklenir.
@@ -38,7 +38,9 @@ self.addEventListener('fetch', event => {
       const cache = await caches.open(cacheName);
       return await cache.match(request, { ignoreSearch: true }) || Response.error();
     }
-    if (response.ok) {
+    // Vendor modülü yoluna dönen HTML (yönlendirme, erişim portalı) önbellekteki geçerli modülün yerine yazılmaz.
+    const htmlVendor = url.pathname.includes('/lib/vendor/') && (response.headers.get('content-type') ?? '').includes('text/html');
+    if (response.ok && !htmlVendor) {
       try {
         const cache = await caches.open(cacheName);
         await cache.put(request, response.clone());

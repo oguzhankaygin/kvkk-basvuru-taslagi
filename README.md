@@ -6,13 +6,15 @@
 
 ## Kullanım
 
-1. **Çevrimdışı kural modu.** Aydınlatma metnini yapıştırıp inceleyin. İletişim adaylarını forma aktarın. Hakları seçin, taslağı kopyalayın, indirin veya yazdırın. Başvuru ve cevap tarihlerini izlemek için takvim dosyası indirebilirsiniz.
+1. **Çevrimdışı kural modu.** Aydınlatma metnini yapıştırın veya PDF, Word (.docx) ya da .txt dosyasından açıp inceleyin (dosya cihazda okunur; üst bilgi ve sayfa numaraları atılır). İletişim adaylarını forma aktarın. Hakları seçin, taslağı kopyalayın, indirin veya yazdırın. Başvuru ve cevap tarihlerini izlemek için takvim dosyası indirebilirsiniz.
 2. **Claude’da aç.** Yayımlanmış aydınlatma metni ve seçtiğiniz haklarla istemi hazırlayın. İstemi gözden geçirin, kişisel bilgi görürseniz kaynak metinden çıkarın. Panoya kopyalanan istemi kendi Claude hesabınıza yapıştırın.
 3. **Claude’un yanıtını yapıştır.** Yanıtı araçta inceleyin. Aydınlatma metninde doğrulanabilen alıntılar gösterilir. Önerilen soruları seçerek dilekçeye ekleyebilirsiniz.
 
 ## Gizlilik
 
 Form ve inceleme bu araçta tarayıcıda işlenir. Varsayılan olarak hiçbir form alanı kaydedilmez. Onay verirseniz yalnızca veri sorumlusunun unvanı ve seçilen haklar yerel depolamaya yazılır. T.C. kimlik no ve adres dahil diğer alanlar yerel depolamaya yazılmaz. **Verilerimi sil** düğmesi formu ve yerel kaydı temizler. Claude, öğrencinin istemi kendi hesabına yapıştırdığı harici hizmettir.
+
+Aydınlatma metni dosyası (PDF, .docx, .txt) yalnızca tarayıcıda okunur. PDF okuyucu (PDF.js, Apache-2.0; [lisans metni](docs/lib/vendor/pdfjs-LICENSE)) ilk PDF açılışında bir kez indirilir ve sonra çevrimdışı da çalışır.
 
 ## Yerel çalıştırma
 

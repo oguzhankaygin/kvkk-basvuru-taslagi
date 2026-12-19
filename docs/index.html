@@ -124,7 +124,11 @@
     <div class="layout tools">
       <section class="card" aria-labelledby="notice-heading">
         <h2 id="notice-heading">Aydınlatma metnini incele</h2>
-        <p>Şirketin yayımladığı metni yapıştırın. Çevrimdışı inceleme, iletişim bilgisi adaylarını ve veri kullanımından söz eden cümleleri işaretler.</p>
+        <p>Şirketin yayımladığı metni yapıştırın veya indirdiğiniz PDF ya da Word dosyasını açın. Dosya bu cihazda okunur, hiçbir yere gönderilmez. Çevrimdışı inceleme, iletişim bilgisi adaylarını ve veri kullanımından söz eden cümleleri işaretler.</p>
+        <label>Metni dosyadan aç (PDF, Word .docx, .txt)
+          <input id="notice-file" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" aria-describedby="notice-file-status">
+        </label>
+        <p id="notice-file-status" role="status"></p>
         <label>Aydınlatma metni veya gizlilik politikası <textarea id="notice" rows="6" maxlength="100000"></textarea></label>
         <div class="actions">
           <button type="button" id="inspect">Çevrimdışı incele</button>

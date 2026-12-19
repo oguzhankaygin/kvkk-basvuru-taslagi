@@ -9,7 +9,7 @@ const worker = readFileSync(new URL('sw.js', docs), 'utf8');
 test('çevrimdışı dosya listesi yayımlanacak dosyaları kapsar', () => {
   const assets = [...worker.matchAll(/'\.\/([^']*)'/g)].map(match => match[1]);
   for (const file of ['', 'index.html', 'style.css', 'app.js', 'sw.js', 'manifest.webmanifest', 'ikon.svg',
-    'ikon-192.png', 'ikon-512.png', 'lib/petition.js', 'lib/calendar.js', 'lib/notice.js', 'lib/claude.js']) {
+    'ikon-192.png', 'ikon-512.png', 'lib/petition.js', 'lib/calendar.js', 'lib/notice.js', 'lib/claude.js', 'lib/notice-file.js']) {
     assert.ok(assets.includes(file), file);
   }
   for (const file of assets) {
@@ -47,10 +47,10 @@ test('servis çalışanı eksik PNG ile kurulur ve GET için ağdan önbelleğe 
     },
     caches: {
       open: async name => {
-        assert.equal(name, 'kvkk-basvuru-taslagi-v2');
+        assert.equal(name, 'kvkk-basvuru-taslagi-v3');
         return cache;
       },
-      keys: async () => ['kvkk-basvuru-taslagi-v2', 'kvkk-basvuru-taslagi-v1', 'other-v1'],
+      keys: async () => ['kvkk-basvuru-taslagi-v3', 'kvkk-basvuru-taslagi-v2', 'other-v1'],
       delete: async name => calls.push(['delete', name]),
     },
     URL, Response,
@@ -77,7 +77,29 @@ test('servis çalışanı eksik PNG ile kurulur ve GET için ağdan önbelleğe 
   assert.equal(dispatch('fetch', new Request(url, { method: 'POST' })), undefined);
   assert.equal(dispatch('fetch', new Request('https://other.example/')), undefined);
   assert.deepEqual(calls.slice(1), [
-    ['installed'], ['delete', 'kvkk-basvuru-taslagi-v1'], ['claimed'],
+    ['installed'], ['delete', 'kvkk-basvuru-taslagi-v2'], ['claimed'],
     ['put', get.url, 200], ['match', get.url, true],
   ]);
+});
+
+test('vendor yoluna dönen HTML yanıtı önbelleğe yazılmaz, gerçek modül yazılır', async () => {
+  const handlers = {};
+  const puts = [];
+  let type = 'text/html; charset=utf-8';
+  runInNewContext(worker, {
+    self: { location: { origin: 'https://test.example' }, addEventListener: (t, cb) => { handlers[t] = cb; } },
+    caches: { open: async () => ({ put: request => puts.push(request.url) }) },
+    URL, Response, Request,
+    fetch: async () => new Response('x', { headers: { 'content-type': type } }),
+  });
+  const fetchOnce = async path => {
+    let result;
+    handlers.fetch({ request: new Request(`https://test.example/site/${path}`), respondWith: p => { result = p; } });
+    await result;
+  };
+  await fetchOnce('lib/vendor/pdf.min.mjs');
+  await fetchOnce('index.html');
+  type = 'text/javascript';
+  await fetchOnce('lib/vendor/pdf.min.mjs');
+  assert.deepEqual(puts, ['https://test.example/site/index.html', 'https://test.example/site/lib/vendor/pdf.min.mjs']);
 });

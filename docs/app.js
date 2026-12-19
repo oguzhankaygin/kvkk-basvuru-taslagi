@@ -2,6 +2,7 @@ import { makePetition, methods, rights, storageData, subject, validTc } from './
 import { deadlines, localToday, makeCalendar } from './lib/calendar.js';
 import { exampleNotice, inspectNotice, topics } from './lib/notice.js';
 import { makePrompt, readClaude } from './lib/claude.js';
+import { aydinlatmaDosyasiOku } from './lib/notice-file.js';
 
 const byId = id => document.getElementById(id);
 const form = byId('form');
@@ -13,6 +14,7 @@ const notice = byId('notice');
 const storageKey = 'kvkk-basvuru-taslagi-form';
 let current = 0;
 let questions = [];
+let fileRead = 0;
 
 function append(parent, tag, text, className) {
   const item = document.createElement(tag);
@@ -136,6 +138,8 @@ function resetView() {
   questions = [];
   renderQuestions();
   notice.value = '';
+  fileRead++;
+  byId('notice-file-status').textContent = '';
   byId('claude-response').value = '';
   byId('prompt').value = '';
   byId('prompt-panel').hidden = true;
@@ -216,6 +220,31 @@ function renderTracker() {
 byId('calendar').addEventListener('click', () => {
   const content = makeCalendar(byId('applied').value, byId('received').value, new Date(), field('title').value);
   if (content) download(content, 'kvkk-takip.ics', 'text/calendar;charset=utf-8');
+});
+
+byId('notice-file').addEventListener('change', async event => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  event.target.value = '';
+  const fileStatus = byId('notice-file-status');
+  const order = ++fileRead;
+  fileStatus.textContent = 'Dosya okunuyor…';
+  try {
+    const { metin, atlananSayfa, kisaltildi } = await aydinlatmaDosyasiOku(file);
+    if (order !== fileRead) return;
+    if (notice.value.trim() && notice.value !== metin && !window.confirm('Alandaki metin dosyadaki metinle değiştirilsin mi?')) {
+      fileStatus.textContent = 'Mevcut metin korundu.';
+      return;
+    }
+    notice.value = metin;
+    clearNoticeResults();
+    render();
+    fileStatus.textContent = 'Metin aktarıldı. Okunan metni kontrol edin, ardından “Çevrimdışı incele” düğmesine basın.'
+      + (atlananSayfa ? ` Son ${atlananSayfa} sayfa atlandı.` : '')
+      + (kisaltildi ? ' Metin 100.000 karaktere kısaltıldı.' : '');
+  } catch (error) {
+    if (order === fileRead) fileStatus.textContent = error.message;
+  }
 });
 
 notice.addEventListener('input', () => {
